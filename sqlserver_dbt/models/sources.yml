@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw SQL Server tables populated by bronze.load_bronze_tables.
+    database: Blue_canopy
+    schema: bronze
+    tables:
+      - name: campaigns_raw
+      - name: competitor_quarterly_raw
+      - name: competitor_stores_raw
+      - name: competitors_raw
+      - name: crm_raw
+      - name: employee_shifts_raw
+      - name: ecommerce_order_lines_raw
+      - name: ecommerce_orders_raw
+      - name: economic_raw
+      - name: feedback_raw
+      - name: gift_card_transactions_raw
+      - name: gift_cards_raw
+      - name: gis_counties_raw
+      - name: gis_locations_raw
+      - name: gl_transactions_raw
+      - name: goods_receipts_raw
+      - name: hr_raw
+      - name: inventory_movements_raw
+      - name: inventory_snapshots_raw
+      - name: loyalty_transactions_raw
+      - name: pos_line_items_raw
+      - name: pos_transactions_raw
+      - name: products_raw
+      - name: promotion_products_raw
+      - name: promotions_raw
+      - name: purchase_order_lines_raw
+      - name: purchase_orders_raw
+      - name: returns_raw
+      - name: service_interactions_raw
+      - name: store_daily_financials_raw
+      - name: stores_raw
+      - name: suppliers_raw

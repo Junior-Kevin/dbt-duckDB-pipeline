@@ -1,0 +1,5 @@
+.venv/
+profiles/
+target/
+logs/
+dbt_packages/

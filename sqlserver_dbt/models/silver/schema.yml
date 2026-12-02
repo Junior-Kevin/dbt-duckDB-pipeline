@@ -1,0 +1,220 @@
+version: 2
+
+models:
+  - name: hr_scd2
+    description: Employee versions with stable attributes; age and tenure are intentionally calculated separately.
+    columns:
+      - name: employee_id
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: is_current_version
+        data_tests:
+          - not_null
+  - name: products_scd2
+    description: Cleaned product history; current versions have a NULL valid_to.
+    columns:
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: supplier_id
+        data_tests:
+          - not_null
+      - name: unit_cost_kes
+        data_tests:
+          - not_null
+      - name: retail_price_kes
+        data_tests:
+          - not_null
+      - name: margin_percentage
+        data_tests:
+          - not_null
+      - name: introduction_date
+        data_tests:
+          - not_null
+      - name: is_active
+        data_tests:
+          - not_null
+      - name: is_current_version
+        data_tests:
+          - not_null
+  - name: campaigns
+    description: Cleaned campaign schedule and spend attributes.
+    columns:
+      - name: campaign_id
+        data_tests: [not_null, unique]
+  - name: competitor_quarterly
+    description: Quarterly competitor revenue and market-share observations.
+    columns:
+      - name: comp_qtr_key
+        data_tests: [not_null, unique]
+  - name: competitor_stores
+    description: Cleaned competitor locations and store size categories.
+    columns:
+      - name: competitor_store_id
+        data_tests: [not_null, unique]
+  - name: competitors
+    description: Cleaned competitor master records.
+    columns:
+      - name: competitor_id
+        data_tests: [not_null, unique]
+  - name: crm
+    description: Deduplicated customer master with normalized contact, geography, and lifecycle attributes.
+    columns:
+      - name: customer_id
+        data_tests: [not_null, unique]
+  - name: ecomerce_returns
+    description: E-commerce return lines cleaned from the shared returns feed.
+    columns:
+      - name: return_id
+        data_tests: [not_null]
+  - name: ecommerce_order_lines
+    description: Cleaned e-commerce order line items and calculated pricing attributes.
+    columns:
+      - name: order_line_key
+        data_tests: [not_null, unique]
+  - name: ecommerce_orders
+    description: E-commerce order headers with normalized dates, payment fields, and delivery amounts.
+    columns:
+      - name: ecommerce_key
+        data_tests: [not_null, unique]
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: economic
+    description: Cleaned county-level economic indicators with calendar attributes.
+    columns:
+      - name: economic_id
+        data_tests: [not_null, unique]
+  - name: feedback
+    description: Customer feedback normalized with rating, sentiment, and quality attributes.
+    columns:
+      - name: feedback_key
+        data_tests: [not_null, unique]
+  - name: gift_card_transactions
+    description: Cleaned gift card transaction events.
+    columns:
+      - name: transaction_id
+        data_tests: [not_null, unique]
+  - name: gift_cards
+    description: Cleaned gift card master records and balances.
+    columns:
+      - name: card_number
+        data_tests: [not_null, unique]
+  - name: gis_counties
+    description: County geography and demographic attributes.
+    columns:
+      - name: county_key
+        data_tests: [not_null, unique]
+  - name: gis_locations
+    description: Geocoded town and location reference records.
+    columns:
+      - name: location_id
+        data_tests: [not_null, unique]
+  - name: gl_transactions
+    description: General ledger entries with normalized account and signed amount attributes.
+    columns:
+      - name: gl_transaction_key
+        data_tests: [not_null, unique]
+  - name: goods_receipts
+    description: Received purchase-order lines with quality and receipt-period attributes.
+    columns:
+      - name: receipt_key
+        data_tests: [not_null, unique]
+  - name: hr
+    description: Employee history with cleaned dates, stable attributes, and current-date analytics.
+    columns:
+      - name: employee_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+  - name: inventory_movements
+    description: Inventory movement ledger with signed quantities, running balances, and quality flags.
+    columns:
+      - name: inventory_movement_key
+        data_tests: [not_null, unique]
+  - name: inventory_snapshots
+    description: Daily inventory levels with reorder, safety-stock, and quality attributes.
+    columns:
+      - name: inventory_key
+        data_tests: [not_null, unique]
+  - name: loyalty_transactions
+    description: Loyalty point events with balances, transaction source, and activity categories.
+    columns:
+      - name: loyalty_transaction_key
+        data_tests: [not_null, unique]
+  - name: pos_line_items
+    description: Point-of-sale line items with normalized discounts and line values.
+    columns:
+      - name: pos_line_key
+        data_tests: [not_null, unique]
+  - name: pos_returns
+    description: Point-of-sale return lines cleaned from the shared returns feed.
+    columns:
+      - name: return_id
+        data_tests: [not_null]
+  - name: pos_transactions
+    description: Point-of-sale transaction headers with transaction and customer classifications.
+    columns:
+      - name: pos_transaction_key
+        data_tests: [not_null, unique]
+  - name: products
+    description: Product SCD2 versions with validated pricing, dates, and active-version attributes.
+    columns:
+      - name: product_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]
+  - name: promotion_products
+    description: Promotion-to-product eligibility records with load-quality attributes.
+    columns:
+      - name: promotion_product_key
+        data_tests: [not_null, unique]
+  - name: promotions
+    description: Cleaned promotion schedules, discount definitions, and status attributes.
+    columns:
+      - name: promotion_key
+        data_tests: [not_null, unique]
+  - name: purchase_order_lines
+    description: Purchase-order line items with landed cost and estimated VAT.
+    columns:
+      - name: po_line_key
+        data_tests: [not_null, unique]
+  - name: purchase_orders
+    description: Purchase-order headers with normalized status and delivery timing attributes.
+    columns:
+      - name: purchase_order_key
+        data_tests: [not_null, unique]
+  - name: sales_returns
+    description: Unified POS and e-commerce return lines with their source channel.
+    columns:
+      - name: return_id
+        data_tests: [not_null]
+  - name: service_interactions
+    description: Customer service interactions with channel, rating, and resolution measures.
+    columns:
+      - name: interaction_id
+        data_tests: [not_null, unique]
+  - name: store_daily_financials
+    description: Daily store revenue, cost, margin, expense, and profit measures.
+    columns:
+      - name: store_id
+        data_tests: [not_null]
+      - name: date
+        data_tests: [not_null]
+  - name: stores
+    description: Store SCD2 versions with location, format, size, and operating dates.
+    columns:
+      - name: store_key
+        data_tests: [not_null, unique]
+  - name: suppliers
+    description: Supplier SCD2 versions with contact, category, terms, and lead-time attributes.
+    columns:
+      - name: supplier_id
+        data_tests: [not_null]
+      - name: valid_from
+        data_tests: [not_null]

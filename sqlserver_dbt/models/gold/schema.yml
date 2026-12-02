@@ -1,0 +1,430 @@
+version: 2
+
+models:
+  - name: dim_employee_history
+    description: Employee dimension with one row per effective-dated SCD Type 2 version.
+    columns:
+      - name: employee_version_key
+        data_tests:
+          - not_null
+          - unique
+      - name: employee_id
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: is_current_version
+        data_tests:
+          - not_null
+  - name: dim_product_history
+    description: Product dimension with one row per effective-dated SCD Type 2 version.
+    columns:
+      - name: product_version_key
+        data_tests:
+          - not_null
+          - unique
+      - name: product_id
+        data_tests:
+          - not_null
+      - name: valid_from
+        data_tests:
+          - not_null
+      - name: is_current_version
+        data_tests:
+          - not_null
+  - name: fct_sales_with_product_history
+    description: Sales rows enriched with the product version valid on each transaction date.
+    columns:
+      - name: sales_sk
+        data_tests: [not_null, unique]
+      - name: product_version_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product_history')
+                field: product_version_key
+  - name: bridge_counties
+    description: County key bridge used by geographic and economic facts.
+    columns:
+      - name: county_key
+        data_tests: [not_null, unique]
+  - name: customer_loyalty_junk
+    description: Distinct transaction-type and customer-point-state combinations.
+    columns:
+      - name: customer_loyalty_junk
+        data_tests: [not_null, unique]
+  - name: dim_account
+    description: Distinct general-ledger accounts with statement and normal-balance classifications.
+    columns:
+      - name: account_key
+        data_tests: [not_null, unique]
+  - name: dim_campaigns
+    description: Campaign dimension used by the marketing mart.
+    columns:
+      - name: campaign_key
+        data_tests: [not_null, unique]
+  - name: dim_competitors
+    description: Competitor dimension for quarterly performance reporting.
+    columns:
+      - name: competitor_key
+        data_tests: [not_null, unique]
+  - name: dim_customer_exp_junk
+    description: Distinct customer experience channel, rating, and issue combinations.
+    columns:
+      - name: cst_exp_junk_key
+        data_tests: [not_null, unique]
+  - name: dim_customers
+    description: Customer dimension with acquisition, loyalty, geography, and lifecycle attributes.
+    columns:
+      - name: customer_key
+        data_tests: [not_null, unique]
+      - name: customer_id
+        data_tests: [not_null, unique]
+  - name: dim_date
+    description: Calendar dimension spanning dates present in the silver business data.
+    columns:
+      - name: date_id
+        data_tests: [not_null, unique]
+      - name: date
+        data_tests: [not_null, unique]
+  - name: dim_employee
+    description: Current employee dimension with job, compensation, and tenure analytics.
+    columns:
+      - name: employee_sk
+        data_tests: [not_null, unique]
+      - name: employee_id
+        data_tests: [not_null, unique]
+  - name: dim_employee_bridge
+    description: Employee business-key map. Integer keys are rebuilt from sorted source IDs and can shift if the source ID set changes.
+    columns:
+      - name: employee_key
+        data_tests: [not_null, unique]
+      - name: employee_id
+        data_tests: [not_null, unique]
+  - name: dim_gift_card
+    description: Gift card dimension with balance consumption and lifecycle status.
+    columns:
+      - name: gift_card_sk
+        data_tests: [not_null, unique]
+      - name: card_number
+        data_tests: [not_null, unique]
+  - name: dim_gift_card_type
+    description: Static gift card transaction type and credit/debit classification.
+    columns:
+      - name: gift_card_type_key
+        data_tests: [not_null, unique]
+  - name: dim_inventory_movement_type
+    description: Static inventory movement type and direction lookup.
+    columns:
+      - name: movement_type_key
+        data_tests: [not_null, unique]
+  - name: dim_product
+    description: Current product dimension with pricing, supplier, and active-version attributes.
+    columns:
+      - name: product_sk
+        data_tests: [not_null, unique]
+      - name: product_key
+        data_tests: [not_null, unique]
+      - name: product_id
+        data_tests: [not_null, unique]
+  - name: dim_product_bridge
+    description: Product business-key map. Integer keys are rebuilt from sorted source IDs and can shift if the source ID set changes.
+    columns:
+      - name: product_key
+        data_tests: [not_null, unique]
+      - name: product_id
+        data_tests: [not_null, unique]
+  - name: dim_promotions
+    description: Promotion dimension with schedule, discount, and status attributes.
+    columns:
+      - name: promotion_key
+        data_tests: [not_null, unique]
+      - name: promotion_id
+        data_tests: [not_null, unique]
+  - name: dim_sales_junk
+    description: Distinct payment method, order status, and return reason combinations.
+    columns:
+      - name: sales_junk_key
+        data_tests: [not_null, unique]
+  - name: dim_store
+    description: Current store dimension with geography, format, size, and active status.
+    columns:
+      - name: store_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests: [not_null, unique]
+      - name: store_id
+        data_tests: [not_null, unique]
+  - name: dim_store_bridge
+    description: Store business-key map. Integer keys are rebuilt from sorted source IDs and can shift if the source ID set changes.
+    columns:
+      - name: store_key
+        data_tests: [not_null, unique]
+      - name: store_id
+        data_tests: [not_null, unique]
+  - name: dim_supplier
+    description: Current supplier dimension with contact, category, payment, and lead-time attributes.
+    columns:
+      - name: supplier_key
+        data_tests: [not_null, unique]
+      - name: supplier_id
+        data_tests: [not_null, unique]
+  - name: dim_supplier_bridge
+    description: Supplier business-key map. Integer keys are rebuilt from sorted source IDs and can shift if the source ID set changes.
+    columns:
+      - name: supplier_key
+        data_tests: [not_null, unique]
+      - name: supplier_id
+        data_tests: [not_null, unique]
+  - name: fact_competitor_qtrly_performance
+    description: Quarterly competitor revenue and market-share measures with location keys.
+    columns:
+      - name: comp_qtr_key
+        data_tests: [not_null, unique]
+      - name: competitor_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_competitors')
+                field: competitor_key
+      - name: county_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('bridge_counties')
+                field: county_key
+  - name: fact_customer_experience
+    description: Service and feedback ratings combined at customer-interaction grain.
+    columns:
+      - name: customer_experience_key
+        data_tests: [not_null, unique]
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: cst_exp_junk_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customer_exp_junk')
+                field: cst_exp_junk_key
+  - name: fact_customer_loyalty
+    description: Loyalty points earned, redeemed, and balanced by customer transaction.
+    columns:
+      - name: loyalty_transaction_key
+        data_tests: [not_null, unique]
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: customer_loyalty_junk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('customer_loyalty_junk')
+                field: customer_loyalty_junk
+  - name: fact_geo_economic
+    description: County-level economic measures enriched with geographic attributes.
+    columns:
+      - name: county_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('bridge_counties')
+                field: county_key
+  - name: fact_gift_card_transactions
+    description: Gift card transaction amounts joined to card and transaction type dimensions.
+    columns:
+      - name: gift_card_transaction_sk
+        data_tests: [not_null, unique]
+      - name: gift_card_sk
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_gift_card')
+                field: gift_card_sk
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: gift_card_type_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_gift_card_type')
+                field: gift_card_type_key
+  - name: fact_gl_transactions
+    description: General ledger amounts joined to store and account dimensions.
+    columns:
+      - name: gl_transaction_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+      - name: account_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_account')
+                field: account_key
+  - name: fact_inventory_movements
+    description: Inventory movement quantities and values joined to store, product, and movement types.
+    columns:
+      - name: inventory_movement_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: movement_type_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_inventory_movement_type')
+                field: movement_type_key
+  - name: fact_inventory_snapshots
+    description: Inventory position and stock-health measures by store, product, and date.
+    columns:
+      - name: inventory_snapshot_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+  - name: fact_marketing
+    description: Promotion and campaign schedule, budget, spend, and variance measures.
+    columns:
+      - name: marketing_key
+        data_tests: [not_null, unique]
+      - name: promotion_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_promotions')
+                field: promotion_key
+      - name: campaign_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_campaigns')
+                field: campaign_key
+  - name: fact_purchase_order_fulfillment
+    description: Ordered, received, outstanding, and quality quantities at purchase-order line grain.
+    columns:
+      - name: purchase_orders_sk
+        data_tests: [not_null, unique]
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: supplier_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_key
+  - name: fact_sales
+    description: POS and delivered e-commerce sales lines with both current product and as-of product-version keys, net of returns.
+    columns:
+      - name: sales_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: cashier_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_employee')
+                field: employee_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: product_version_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product_history')
+                field: product_version_key
+      - name: supplier_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_supplier')
+                field: supplier_key
+      - name: sales_junk_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sales_junk')
+                field: sales_junk_key
+  - name: fact_store_daily_financials
+    description: Daily store sales, margin, expense, and profit measures.
+    columns:
+      - name: store_daily_financial_sk
+        data_tests: [not_null, unique]
+      - name: store_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_key
+  - name: marketing_factless_fact
+    description: Promotion-to-product eligibility bridge for campaign reach analysis.
+    columns:
+      - name: promo_factless_fact_key
+        data_tests: [not_null, unique]
+      - name: promotion_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_promotions')
+                field: promotion_key
+      - name: product_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
